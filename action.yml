@@ -36,7 +36,7 @@ inputs:
 
 runs:
   using: 'docker'
-  image: 'docker://ghcr.io/gustavofreze/auto-assign:3.0.1'
+  image: 'docker://ghcr.io/gustavofreze/auto-assign:3.0.2'
 
 outputs:
   result:
