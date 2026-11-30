@@ -13,6 +13,12 @@
 
 GitHub Action that automatically assigns issues and pull requests to specified assignees.
 
+### Flow
+
+![Auto assign communication](docs/diagrams/auto-assign-flow.svg)
+
+Sources: [auto-assign-flow.toml](docs/diagrams/auto-assign-flow.toml).
+
 <div id='how-to-use'></div>
 
 ## How to use

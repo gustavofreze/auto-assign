@@ -1,0 +1,50 @@
+# auto-assign communication: a GitHub workflow runs the action's container on an issue or pull request event; the
+# action keeps the requested assignees that can be assigned, finds the open, unassigned issues and pull requests, adds
+# the assignees through the GitHub REST API, and returns its result and step summary to the workflow.
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/auto-assign-flow.toml
+
+[diagram]
+name = "auto-assign-flow"
+layout = "flow"
+theme = "default"
+title = "Auto assign action communication"
+eyebrow = "auto-assign · communication"
+description = """One run of the auto-assign action: a GitHub workflow starts its container on an issue or pull request \
+event, the action reads the assignable users, finds the open issues and pull requests with no assignee (the event's \
+own number, or a repository scan), adds the assignees through the GitHub REST API, and writes its result and step \
+summary back to the workflow."""
+
+[focal]
+name = "auto-assign"
+tech = "github actions"
+kind = "github action"
+subtitle = "Docker action, PyGithub"
+groups = [
+  ["Issues", "Open, no assignee"],
+  ["Pull requests", "Open, no assignee"],
+  ["Eligibility", "Bots, drafts, author"],
+  ["Journal", "Result, step summary"],
+]
+
+[[callers]]
+name = "GitHub workflow"
+tech = "github actions"
+kind = "github action"
+note = ["issues, pull_request", "events"]
+ask = "Event, inputs"
+response = "Result, step summary"
+
+[[dependencies]]
+name = "GitHub REST API"
+tech = "github"
+kind = "external system"
+note = ["Repository of the", "triggering event"]
+external = true
+pairs = [
+  { kind = "call", ask = "GET assignees", answer = "Assignable logins" },
+  { kind = "call", ask = "GET issues, pulls", answer = "Open, unassigned" },
+  { kind = "call", ask = "POST assignees", answer = "Assigned" },
+]
+
+[legend]
+card = "Caller"
