@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto assign action communication</title>
+  <meta name="author" content="gustavofreze">
+  <meta name="source" content="https://github.com/gustavofreze/auto-assign">
+  <!-- Built with the arch-diagrams skill from auto-assign-flow.toml, default theme. Rebuild the page and its README SVG with
+       python3 ~/.claude/skills/arch-diagrams/scripts/build.py <spec.toml>, which outlines every text as a path,
+       so the image depends on no font. -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-ink: #011f51; --color-muted: #3f4a66;
+      --font-sans: 'Nunito', 'Nunito Variable', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    body { font-family: var(--font-sans); background: #ffffff; color: var(--color-ink); min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-size: 0.8rem; font-weight: 600; color: var(--color-muted); margin-bottom: 0.25rem; }
+    h1 { font-size: 1.6rem; font-weight: 700; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1160px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">auto-assign · communication</p>
+    <h1>Auto assign action communication</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1160 406" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="auto-assign-flow-title auto-assign-flow-desc">
+        <title id="auto-assign-flow-title">Auto assign action communication</title>
+        <desc id="auto-assign-flow-desc">One run of the auto-assign action: a GitHub workflow starts its container on an issue or pull request event, the action reads the assignable users, finds the open issues and pull requests with no assignee (the event's own number, or a repository scan), adds the assignees through the GitHub REST API, and writes its result and step summary back to the workflow.</desc>
+        <metadata id="auto-assign-flow-meta"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description rdf:about="https://github.com/gustavofreze/auto-assign"><dc:title>Auto assign action communication</dc:title><dc:creator>gustavofreze</dc:creator><dc:source>https://github.com/gustavofreze/auto-assign</dc:source></rdf:Description></rdf:RDF></metadata>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L7,4 L1,7" fill="none" stroke="#2e58d6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="arrow-sync" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L7,4 L1,7" fill="none" stroke="#2e58d6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="arrow-async" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L7,4 L1,7" fill="none" stroke="#0b5573" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+        <g transform="translate(12,2)">
+
+        <!-- Captions -->
+        <text x="40" y="44" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700">Callers</text>
+        <text x="912.0" y="44" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700">Dependencies</text>
+
+        <!-- Pairs, behind the cards -->
+        <line x1="224" y1="102" x2="392" y2="102" stroke="#2e58d6" stroke-width="1.2" marker-end="url(#arrow-sync)"/>
+        <line x1="392" y1="122" x2="224" y2="122" stroke="#2e58d6" stroke-width="0.9" marker-end="url(#arrow-sync)"/>
+        <line x1="744" y1="82" x2="912.0" y2="82" stroke="#2e58d6" stroke-width="1.2" marker-end="url(#arrow-sync)"/>
+        <line x1="912.0" y1="102" x2="744" y2="102" stroke="#2e58d6" stroke-width="0.9" marker-end="url(#arrow-sync)"/>
+        <line x1="744" y1="146" x2="912.0" y2="146" stroke="#2e58d6" stroke-width="1.2" marker-end="url(#arrow-sync)"/>
+        <line x1="912.0" y1="166" x2="744" y2="166" stroke="#2e58d6" stroke-width="0.9" marker-end="url(#arrow-sync)"/>
+        <line x1="744" y1="210" x2="912.0" y2="210" stroke="#2e58d6" stroke-width="1.2" marker-end="url(#arrow-sync)"/>
+        <line x1="912.0" y1="230" x2="744" y2="230" stroke="#2e58d6" stroke-width="0.9" marker-end="url(#arrow-sync)"/>
+
+        <!-- Cards -->
+        <rect x="40" y="64" width="184" height="96" rx="12" fill="#e7ebf3"/>
+        <g transform="translate(122 76) scale(0.833333)" fill="#011f51"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g>
+        <text x="132" y="114" fill="#011f51" font-size="14" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">GitHub workflow</text>
+        <text x="132" y="132" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">issues, pull_request</text>
+        <text x="132" y="148" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">events</text>
+        <rect x="912.0" y="64" width="184" height="184" rx="12" fill="#ffe8f1"/>
+        <g transform="translate(993.746 119.746) scale(0.854491)" fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g>
+        <text x="1004" y="158" fill="#011f51" font-size="14" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">GitHub REST API</text>
+        <text x="1004" y="176" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">Repository of the</text>
+        <text x="1004" y="192" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">triggering event</text>
+
+        <!-- auto-assign (focal, dotted bounded-context boundary) -->
+        <rect x="392" y="64" width="352" height="248" rx="12" fill="#e4ecff" stroke="#2e58d6" stroke-width="1.2" stroke-dasharray="1.5,3.5"/>
+        <g transform="translate(556 76) scale(1)" fill="#011f51"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g>
+        <text x="568" y="120.5" fill="#011f51" font-size="18" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">auto-assign</text>
+        <text x="568" y="138.5" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">Docker action, PyGithub</text>
+        <rect x="408" y="168" width="152" height="56" rx="10" fill="#ffffff"/>
+        <text x="484" y="192" fill="#011f51" font-size="14" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">Issues</text>
+        <text x="484" y="210" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">Open, no assignee</text>
+        <rect x="576" y="168" width="152" height="56" rx="10" fill="#ffffff"/>
+        <text x="652" y="192" fill="#011f51" font-size="14" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">Pull requests</text>
+        <text x="652" y="210" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">Open, no assignee</text>
+        <rect x="408" y="240" width="152" height="56" rx="10" fill="#ffffff"/>
+        <text x="484" y="264" fill="#011f51" font-size="14" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">Eligibility</text>
+        <text x="484" y="282" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">Bots, drafts, author</text>
+        <rect x="576" y="240" width="152" height="56" rx="10" fill="#ffffff"/>
+        <text x="652" y="264" fill="#011f51" font-size="14" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">Journal</text>
+        <text x="652" y="282" fill="#3f4a66" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">Result, step summary</text>
+
+        <!-- Step labels, next to their badges -->
+        <rect x="252" y="84" width="74" height="14" rx="3" fill="#ffffff"/>
+        <text x="256" y="95" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600">Event, inputs</text>
+        <rect x="247" y="126" width="117" height="14" rx="3" fill="#ffffff"/>
+        <text x="360" y="137" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600" text-anchor="end">Result, step summary</text>
+        <rect x="772" y="64" width="82" height="14" rx="3" fill="#ffffff"/>
+        <text x="776" y="75" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600">GET assignees</text>
+        <rect x="786.0" y="106" width="98" height="14" rx="3" fill="#ffffff"/>
+        <text x="880.0" y="117" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600" text-anchor="end">Assignable logins</text>
+        <rect x="772" y="128" width="94" height="14" rx="3" fill="#ffffff"/>
+        <text x="776" y="139" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600">GET issues, pulls</text>
+        <rect x="786.0" y="170" width="98" height="14" rx="3" fill="#ffffff"/>
+        <text x="880.0" y="181" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600" text-anchor="end">Open, unassigned</text>
+        <rect x="772" y="192" width="90" height="14" rx="3" fill="#ffffff"/>
+        <text x="776" y="203" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600">POST assignees</text>
+        <rect x="829.0" y="234" width="55" height="14" rx="3" fill="#ffffff"/>
+        <text x="880.0" y="245" fill="#3f4a66" font-size="11" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="600" text-anchor="end">Assigned</text>
+
+        <!-- Step badges -->
+        <circle cx="240" cy="102" r="10" fill="#2e58d6"/>
+        <text x="240" y="106.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">1</text>
+        <circle cx="376" cy="122" r="10" fill="#2e58d6"/>
+        <text x="376" y="126.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">8</text>
+        <circle cx="760" cy="82" r="10" fill="#2e58d6"/>
+        <text x="760" y="86.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">2</text>
+        <circle cx="896.0" cy="102" r="10" fill="#2e58d6"/>
+        <text x="896.0" y="106.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">3</text>
+        <circle cx="760" cy="146" r="10" fill="#2e58d6"/>
+        <text x="760" y="150.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">4</text>
+        <circle cx="896.0" cy="166" r="10" fill="#2e58d6"/>
+        <text x="896.0" y="170.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">5</text>
+        <circle cx="760" cy="210" r="10" fill="#2e58d6"/>
+        <text x="760" y="214.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">6</text>
+        <circle cx="896.0" cy="230" r="10" fill="#2e58d6"/>
+        <text x="896.0" y="234.2" fill="#ffffff" font-size="12" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" font-weight="700" text-anchor="middle">7</text>
+
+        <!-- Legend -->
+
+        <!-- Legend -->
+        <line x1="28" y1="344" x2="1108" y2="344" stroke="#dbe0ec" stroke-width="1"/>
+        <rect x="28" y="358" width="18" height="14" rx="4" fill="#e4ecff" stroke="#2e58d6" stroke-width="1" stroke-dasharray="1.5,2.5"/>
+        <text x="54" y="368" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif">Bounded context</text>
+        <rect x="172" y="358" width="18" height="14" rx="4" fill="#e7ebf3"/>
+        <text x="198" y="368" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif">Caller</text>
+        <rect x="260" y="358" width="18" height="14" rx="4" fill="#ffe8f1"/>
+        <text x="286" y="368" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif">External system</text>
+        <line x1="396" y1="365" x2="420" y2="365" stroke="#2e58d6" stroke-width="1.2" marker-end="url(#arrow-sync)"/>
+        <text x="428" y="368" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif">Synchronous request</text>
+        <line x1="564" y1="365" x2="588" y2="365" stroke="#2e58d6" stroke-width="0.9" marker-end="url(#arrow-sync)"/>
+        <text x="596" y="368" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif">Response (thinner)</text>
+        <circle cx="733" cy="364" r="8" fill="#2e58d6"/>
+        <text x="750" y="368" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif">Synchronous request step</text>
+        </g>
+
+        <!-- Repository credit -->
+        <a href="https://github.com/gustavofreze/auto-assign">
+        <text x="580" y="25" fill="#3f4a66" font-size="11.5" font-family="'Nunito', 'Nunito Variable', system-ui, sans-serif" text-anchor="middle">github.com/gustavofreze/auto-assign</text>
+        </a>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
