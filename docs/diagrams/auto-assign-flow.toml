@@ -31,7 +31,7 @@ name = "GitHub workflow"
 tech = "github actions"
 kind = "github action"
 note = ["issues, pull_request", "events"]
-ask = "Event, inputs"
+ask = "Sends event, inputs"
 response = "Result, step summary"
 
 [[dependencies]]
@@ -43,7 +43,7 @@ external = true
 pairs = [
   { kind = "call", ask = "GET assignees", answer = "Assignable logins" },
   { kind = "call", ask = "GET issues, pulls", answer = "Open, unassigned" },
-  { kind = "call", ask = "POST assignees", answer = "Assigned" },
+  { kind = "call", ask = "POST assignees", answer = "Assignees added" },
 ]
 
 [legend]
